@@ -9,8 +9,8 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
 
   return {
     rules: noIndex
-      ? { userAgent: '*', disallow: '/' }
-      : { userAgent: '*', allow: '/' },
+      ? { userAgent: '*', disallow: ['/', '/proposals/'] }
+      : { userAgent: '*', allow: '/', disallow: '/proposals/' },
     sitemap: `${baseUrl}/sitemap.xml`,
     host: baseUrl,
   }
